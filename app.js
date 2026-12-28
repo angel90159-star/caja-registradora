@@ -11795,3 +11795,34 @@ document.addEventListener('wheel', function (e) {
   const el = document.activeElement;
   if (el && el === e.target && el.type === 'number') el.blur();
 }, { passive: true, capture: true });
+
+// === Sin sugerencias del navegador (contraseñas/autocompletar) en campos de captura ===
+// Aplica a los inputs existentes y a los que se creen después (modales dinámicos).
+// Solo se excluye el campo real de contraseña de la plataforma.
+(function () {
+  const TIPOS = ['text', 'number', 'search', 'tel', 'email', ''];
+  function blindar(el) {
+    if (!el || el.tagName !== 'INPUT' || el.id === 'global-lock-password') return;
+    const tipo = (el.getAttribute('type') || '').toLowerCase();
+    if (tipo === 'password') {
+      if (!el.hasAttribute('autocomplete')) el.setAttribute('autocomplete', 'new-password');
+      return;
+    }
+    if (!TIPOS.includes(tipo)) return;
+    if (el.getAttribute('autocomplete') !== 'off') el.setAttribute('autocomplete', 'off');
+    el.setAttribute('data-lpignore', 'true');
+    el.setAttribute('data-1p-ignore', '');
+  }
+  function barrer(raiz) {
+    if (raiz.nodeType !== 1) return;
+    blindar(raiz);
+    raiz.querySelectorAll && raiz.querySelectorAll('input').forEach(blindar);
+  }
+  function iniciar() {
+    barrer(document.body);
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) { m.addedNodes.forEach(barrer); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.body) iniciar(); else document.addEventListener('DOMContentLoaded', iniciar);
+})();
