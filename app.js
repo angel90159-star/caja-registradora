@@ -11788,3 +11788,10 @@
         encmRecargar(true);
       });
     }
+
+// La rueda del mouse no debe cambiar los montos: al hacer scroll sobre un campo
+// numérico enfocado, se le quita el foco y la página se desplaza normalmente.
+document.addEventListener('wheel', function (e) {
+  const el = document.activeElement;
+  if (el && el === e.target && el.type === 'number') el.blur();
+}, { passive: true, capture: true });
