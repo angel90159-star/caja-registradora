@@ -20,7 +20,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="styles.css?v=20260724_02">
+  <link rel="stylesheet" href="styles.css?v=20261228_01">
 </head>
 <body class="bg-slate-50 text-slate-800 dark:text-white min-h-screen flex flex-col transition-colors duration-200" id="body-el">
   <div id="app-wrapper" class="hidden min-h-screen flex flex-col">
@@ -1925,7 +1925,7 @@
       </div>
 
       <div class="relative max-w-[140px] mx-auto">
-        <input type="password" id="pin-input" placeholder="••" maxlength="2" class="w-full text-center text-3xl font-black tracking-[12px] bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-lpignore="true" data-1p-ignore spellcheck="false" id="pin-input" placeholder="••" maxlength="2" class="pin-oculto w-full text-center text-3xl font-black tracking-[12px] bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
       </div>
 
       <div class="flex gap-2 pt-2">
@@ -2069,11 +2069,11 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">Nuevo PIN (3 dígitos)</label>
-              <input type="password" id="nuevo-pin-admin" placeholder="000" maxlength="3" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 text-center">
+              <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-lpignore="true" data-1p-ignore spellcheck="false" id="nuevo-pin-admin" placeholder="000" maxlength="3" class="pin-oculto w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 text-center">
             </div>
             <div>
               <label class="block text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">Confirmar PIN</label>
-              <input type="password" id="confirmar-pin-admin" placeholder="000" maxlength="3" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 text-center">
+              <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-lpignore="true" data-1p-ignore spellcheck="false" id="confirmar-pin-admin" placeholder="000" maxlength="3" class="pin-oculto w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 text-center">
             </div>
           </div>
           <button onclick="guardarNuevoPINAdmin()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-indigo-600/10">

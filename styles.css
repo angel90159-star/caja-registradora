@@ -18,3 +18,10 @@
       z-index: 100;
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
     }
+
+/* Campos de PIN: se ocultan los dígitos sin usar type="password",
+   para que el navegador no ofrezca guardar/sugerir contraseñas. */
+.pin-oculto {
+  -webkit-text-security: disc;
+  text-security: disc;
+}
