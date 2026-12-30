@@ -10439,9 +10439,9 @@
         if (error) throw error;
         const jobId = `manual-${Date.now()}`;
         await supabaseClient.from('yastas_import_jobs').upsert({ job_id: jobId, fecha: fechaArchivo, estado: 'importado', paso: 'upsert', detalle: `${rows.length} filas desde ${file.name}`, filas: rows.length, origen: 'manual', actualizado_en: new Date().toISOString() });
-        // Purgar movimientos con más de 7 días de antigüedad (regla de retención estricta)
+        // Purgar movimientos con más de 30 días de antigüedad (regla de retención estricta)
         try {
-          const d7 = new Date(); d7.setDate(d7.getDate() - 7);
+          const d7 = new Date(); d7.setDate(d7.getDate() - 30);
           const lim7 = d7.toISOString().slice(0, 10);
           await supabaseClient.from('yastas_movimientos_portal').delete().lt('fecha', lim7);
           await supabaseClient.from('yastas_import_jobs').delete().lt('fecha', lim7);

@@ -155,10 +155,10 @@ async function procesarYSubirXlsx(base64, job) {
       console.warn('[Yastás extensión] Aviso al actualizar job:', await resJob.text());
     }
 
-    // Purgar movimientos con más de 7 días de antigüedad (regla de retención estricta)
+    // Purgar movimientos con más de 30 días de antigüedad (regla de retención estricta)
     try {
       const d7 = new Date();
-      d7.setDate(d7.getDate() - 7);
+      d7.setDate(d7.getDate() - 30);
       const limite7d = d7.toISOString().slice(0, 10);
       fetch(`${SUPABASE_URL}/rest/v1/yastas_movimientos_portal?fecha=lt.${limite7d}`, {
         method: 'DELETE',
